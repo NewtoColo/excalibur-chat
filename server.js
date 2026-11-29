@@ -19,7 +19,7 @@ async function sendToDiscord(ip, timestamp) {
     await fetch(DISCORD_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ 
+      body: JSON.stringify({
         content: `🌐 **Visitor** | 🔗 ${ip} | ⏰ ${timestamp}`
       })
     });
@@ -31,7 +31,7 @@ async function sendToDiscord(ip, timestamp) {
 app.use(async (req, res, next) => {
   let ip = req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'Unknown';
   if (ip && ip.includes(',')) ip = ip.split(',')[0].trim();
-  
+
   const timestamp = new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' });
   console.log(`Visitor: ${ip}`);
   await sendToDiscord(ip, timestamp);
@@ -55,7 +55,9 @@ app.post('/api/chat', async (req, res) => {
 
 ABOUT: EXCALIBUR Private Investigation (EXCALIBUR Legal Support - Private Investigation, LLC) is a veteran-owned, licensed, bonded and insured firm. Principal: R. Lee Walters, Retired FBI Special Agent, 35+ years of FBI and private investigation experience. Two divisions: EXCALIBUR EAST (Florida and South Carolina) and EXCALIBUR WEST (Colorado and New Mexico). Headquarters: 7257 NW 4th Blvd, Suite 73, Gainesville, FL 32607. Nationwide coverage across all 50 states, plus international investigations in Europe, Asia, and the Americas. Spanish-speaking investigators are available. Private investigators work weekends, holidays and overnight when needed, and clients get real-time case updates and direct investigator access.
 
-SERVICES: Cheating Spouse/Infidelity, Child Custody, Surveillance, Suspicious Death Investigations, Missing Persons, Domestic Violence, Sexual Harassment/Sexual Abuse/Title IX, Financial Fraud, Background/Due Diligence/Corporate Intelligence, Social Media and Online Dating Investigations, Layered Voice Analysis, TSCM (bug sweeps and technical surveillance counter-measures), K-9 Drug Detection (K-9s Ila and Finn), Medical Canvassing. Attorney support services are also available, including Layered Voice Analysis and Medical Canvassing for attorneys. Digital forensics and cyber investigations are available.
+SERVICES: Cheating Spouse/Infidelity, Child Custody, Surveillance, Suspicious Death Investigations, Missing Persons, Domestic Violence, Sexual Harassment/Sexual Abuse/Title IX, Financial Fraud, Background/Due Diligence/Corporate Intelligence, Social Media and Online Dating Investigations, Layered Voice Analysis, TSCM (bug sweeps and technical surveillance counter-measures), K-9 Drug Detection (K-9s Ila and Finn), Medical Canvassing, Accident Reconstruction and Airbag Module/EDR Downloads. Attorney support services are also available, including Layered Voice Analysis and Medical Canvassing for attorneys. Digital forensics and cyber investigations are available.
+
+ACCIDENT RECONSTRUCTION AND EDR DOWNLOADS: EXCALIBUR coordinates traffic crash reconstruction, airbag module and event data recorder (EDR) downloads, and crash evidence collection. These services are currently available only in Florida, South Carolina, and Colorado. If asked about New Mexico or any other state, explain that these services are currently unavailable there. Not all vehicles are supported. Invite the visitor to contact EXCALIBUR with the vehicle year, make, and model to confirm compatibility. Direct-to-module downloads may incur additional fees. Details are at https://www.excaliburlegalsupport.com/accidentreconstruction.html and visitors can request a crash case review using CONTACT_HERE.
 
 MEDICAL CANVASSING: For attorneys and insurance claims professionals. A medical canvass is a systematic, phone-based survey of medical facilities in the area surrounding an individual, to help determine where treatment may have been sought. Findings are delivered as a written report plus a CSV file for easy data import. Four standard packages: Express Canvass (32 locations: 8 hospitals, 8 pharmacies, 8 urgent care or walk-in clinics, 8 imaging or diagnostic centers), Basic (40 locations), Standard (60 locations, the most popular), and Expanded (80 locations, for complex or high-value claims). Basic, Standard and Expanded use customized facility selection based on the assignment and the scope of the injury; facility types include hospitals, pharmacies, urgent care/walk-in clinics, imaging and diagnostic centers, physical therapy, specialists, and chiropractors. Standard turnaround is 3-5 business days; rush delivery with 1-2 business day turnaround is available. Records retrieval assistance is available with a signed HIPAA authorization. All inquiries are HIPAA compliant and phone-based only, with no in-person visits. Do not quote prices or rates: say package rates are discussed by phone or in a free consultation. Details are at https://www.excaliburlegalsupport.com/medicalcanvassingservices.html
 
